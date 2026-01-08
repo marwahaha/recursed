@@ -4,7 +4,7 @@
 import SwiftUI
 
 struct StairwellBotView: View {
-    @Environment(RecurseService.self) var service
+    @EnvironmentObject var service: RecurseService
     @State var control = BotControl(name: "StairwellBot")
 
     var body: some View {
@@ -25,29 +25,32 @@ struct StairwellBotView: View {
 
 #Preview {
     TabView {
-        Tab("unknown", systemImage: "magnifyingglass.circle.fill") {
-            StairwellBotView()
-                .environment({
-                    let r = RecurseService()
-                    r.doorbotStatus = .unknown
-                    return r
-                }())
-        }
-        Tab("good", systemImage: "magnifyingglass.circle.fill") {
-            StairwellBotView()
-                .environment({
-                    let r = RecurseService()
-                    r.doorbotStatus = .good
-                    return r
-                }())
-        }
-        Tab("bad", systemImage: "magnifyingglass.circle.fill") {
-            StairwellBotView()
-                .environment({
-                    let r = RecurseService()
-                    r.doorbotStatus = .bad("some problem")
-                    return r
-                }())
-        }
+        StairwellBotView()
+            .environmentObject({
+                let r = RecurseService()
+                r.doorbotStatus = .unknown
+                return r
+            }())
+            .tabItem {
+                Label("unknown", systemImage: "magnifyingglass.circle.fill")
+            }
+        StairwellBotView()
+            .environmentObject({
+                let r = RecurseService()
+                r.doorbotStatus = .good
+                return r
+            }())
+            .tabItem {
+                Label("good", systemImage: "magnifyingglass.circle.fill")
+            }
+        StairwellBotView()
+            .environmentObject({
+                let r = RecurseService()
+                r.doorbotStatus = .bad("some problem")
+                return r
+            }())
+            .tabItem {
+                Label("bad", systemImage: "magnifyingglass.circle.fill")
+            }
     }
 }

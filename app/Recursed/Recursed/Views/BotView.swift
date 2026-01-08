@@ -4,7 +4,7 @@
 import SwiftUI
 
 struct BotView<Content: View>: View {
-    @Environment(RecurseService.self) var service
+    @EnvironmentObject var service: RecurseService
     @State var control: BotControl
     let content: Content
     @State var isPoliciesPresented: Bool = false
@@ -73,41 +73,44 @@ struct BotView<Content: View>: View {
         " such protection does not conflict with the First" +
         " or Second Law."
     TabView {
-        Tab("good", systemImage: "magnifyingglass.circle.fill") {
-            BotView(control: BotControl(name: "SampleBot")) {
-                Text(t1)
-                Text(t2)
-                Text(t3)
-            }
-            .environment({
-                let r = RecurseService()
-                r.doorbotStatus = .good
-                return r
-            }())
+        BotView(control: BotControl(name: "SampleBot")) {
+            Text(t1)
+            Text(t2)
+            Text(t3)
         }
-        Tab("bad", systemImage: "magnifyingglass.circle.fill") {
-            BotView(control: BotControl(name: "SampleBot")) {
-                Text(t1)
-                Text(t2)
-                Text(t3)
-            }
-            .environment({
-                let r = RecurseService()
-                r.doorbotStatus = .bad("We hebben een serieus probleem")
-                return r
-            }())
+        .environmentObject({
+            let r = RecurseService()
+            r.doorbotStatus = .good
+            return r
+        }())
+        .tabItem {
+            Label("good", systemImage: "magnifyingglass.circle.fill")
         }
-        Tab("unknown", systemImage: "magnifyingglass.circle.fill") {
-            BotView(control: BotControl(name: "SampleBot")) {
-                Text(t1)
-                Text(t2)
-                Text(t3)
-            }
-            .environment({
-                let r = RecurseService()
-                r.doorbotStatus = .unknown
-                return r
-            }())
+        BotView(control: BotControl(name: "SampleBot")) {
+            Text(t1)
+            Text(t2)
+            Text(t3)
+        }
+        .environmentObject({
+            let r = RecurseService()
+            r.doorbotStatus = .bad("We hebben een serieus probleem")
+            return r
+        }())
+        .tabItem {
+            Label("bad", systemImage: "magnifyingglass.circle.fill")
+        }
+        BotView(control: BotControl(name: "SampleBot")) {
+            Text(t1)
+            Text(t2)
+            Text(t3)
+        }
+        .environmentObject({
+            let r = RecurseService()
+            r.doorbotStatus = .unknown
+            return r
+        }())
+        .tabItem {
+            Label("unknown", systemImage: "magnifyingglass.circle.fill")
         }
     }
 }

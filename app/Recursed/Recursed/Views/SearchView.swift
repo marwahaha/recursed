@@ -4,7 +4,7 @@
 import SwiftUI
 
 struct SearchView: View {
-    @Environment(RecurseService.self) var service
+    @EnvironmentObject var service: RecurseService
 
     @State var model: SearchModel
 
@@ -79,7 +79,16 @@ struct SearchView: View {
             if !model.people.isEmpty {
                 PeopleGridView(people: $model.people).padding(.top)
             } else if model.haveSearched {
-                ContentUnavailableView.search
+                VStack {
+                    Image(systemName: "magnifyingglass")
+                        .font(.largeTitle)
+                        .foregroundColor(.gray)
+                    Text("No Results")
+                        .font(.headline)
+                        .foregroundColor(.gray)
+                }
+                .frame(maxWidth: .infinity, alignment: .center)
+                .padding()
             }
         }
     }
@@ -108,12 +117,14 @@ extension SearchView {
 
 #Preview {
     TabView {
-        Tab("some", systemImage: "magnifyingglass.circle.fill") {
-            SearchView(people: .fakePeople)
-        }
-        Tab("empty", systemImage: "magnifyingglass.circle.fill") {
-            SearchView()
-        }
+        SearchView(people: .fakePeople)
+            .tabItem {
+                Label("some", systemImage: "magnifyingglass.circle.fill")
+            }
+        SearchView()
+            .tabItem {
+                Label("empty", systemImage: "magnifyingglass.circle.fill")
+            }
     }
-    .environment(RecurseService())
+    .environmentObject(RecurseService())
 }

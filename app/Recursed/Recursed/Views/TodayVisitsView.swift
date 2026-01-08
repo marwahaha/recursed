@@ -5,8 +5,8 @@ import Foundation
 import SwiftUI
 
 struct TodayVisitsView: View {
-    @State var service: RecurseService
-    @Environment(LocationService.self) var location
+    @EnvironmentObject var service: RecurseService
+    @EnvironmentObject var location: LocationService
     @State private var preferences = PreferencesModel.global
     @State var showsError: Bool = false
     @State var error: RecurseServiceError?
@@ -52,11 +52,12 @@ struct TodayVisitsView: View {
 }
 
 #Preview {
-    TodayVisitsView(service: {
-        let service = RecurseService()
-        service.currentVisitors = [RecursePerson].fakePeople
-            .sorted { a, b in a.name < b.name }
-        return service
-    }())
-        .environment(LocationService())
+    TodayVisitsView()
+        .environmentObject({
+            let service = RecurseService()
+            service.currentVisitors = [RecursePerson].fakePeople
+                .sorted { a, b in a.name < b.name }
+            return service
+        }())
+        .environmentObject(LocationService())
 }

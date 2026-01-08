@@ -41,5 +41,5 @@ struct ManualElevatorView: View {
     NavigationStack {
         ManualElevatorView()
     }
-    .environment(RecurseService())
+    .environmentObject(RecurseService())
 }

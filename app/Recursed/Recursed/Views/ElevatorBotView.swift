@@ -4,7 +4,7 @@
 import SwiftUI
 
 struct ElevatorBotView: View {
-    @Environment(RecurseService.self) var service
+    @EnvironmentObject var service: RecurseService
     @State var control = BotControl(name: "ElevatorBot")
 
     var body: some View {
@@ -37,5 +37,5 @@ struct ElevatorBotView: View {
     NavigationStack {
         ElevatorBotView()
     }
-    .environment(RecurseService())
+    .environmentObject(RecurseService())
 }
